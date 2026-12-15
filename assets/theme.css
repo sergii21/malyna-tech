@@ -1,0 +1,225 @@
+/* =============================================================================
+   Tiama Works — файл теми.
+   ЄДИНЕ місце, де живуть сирі значення: кольори, шрифти, розміри, відступи,
+   радіуси, тіні, тривалості. styles.css бере їх лише через var(--…).
+   Значення зняті з макета (canvas «Tiama Works website mockup», артборд Homepage).
+
+   Рівні:
+   1. Палітра (primitive)  — «що це за колір». Компоненти їх не беруть.
+   2. Семантика (semantic) — «для чого колір». Компоненти беруть тільки їх.
+   3. Масштаби             — типографіка, відступи, радіуси, тіні, рух, макет.
+
+   Секція перемикає семантику класом .theme-dark / .theme-deep / .theme-brand / .theme-indigo.
+   ============================================================================= */
+
+/* Порядок шарів каскаду: пізніший шар перемагає ранній незалежно від специфічності. */
+@layer theme, reset, base, layout, components, utilities;
+
+@layer theme {
+  :root {
+    /* ---------- 1. Палітра Tiama Works · A «Electric» ---------- */
+    --palette-ink-950: #0c0a1f;       /* верхня смуга, підвал */
+    --palette-ink-900: #14122e;       /* Ink — основний темний */
+    --palette-ink-700: #2b2850;       /* лінії й теги на темному */
+    --palette-electric-700: #1f3bc2;  /* контакти, плитки */
+    --palette-electric-600: #2f55f4;  /* Electric — бенди, посилання */
+    --palette-lime-400: #c8f53c;      /* Lime — головна дія */
+    --palette-lime-300: #d9fa73;
+    --palette-lilac-200: #bdb2ff;     /* Lilac — приглушений текст на темному (не на синьому: 2.95:1) */
+    --palette-coral-400: #ff6b5b;     /* Coral — графічні акценти, фокус на темному */
+    --palette-paper-50: #ffffff;
+    --palette-paper-100: #faf8f3;     /* Chalk — фон сторінки */
+    --palette-stone-200: #eeebe4;
+    --palette-stone-300: #dcd8cf;
+    --palette-stone-400: #c6c1b6;
+    --palette-slate-600: #4b4a66;
+    --palette-slate-700: #35344f;
+    --palette-red-600: #b42318;
+    --palette-red-300: #ffb4a8;
+
+    /* ---------- 2. Семантика (світла поверхня за замовчуванням) ---------- */
+    --color-bg: var(--palette-paper-100);
+    --color-surface: var(--palette-paper-50);
+    --color-surface-alt: var(--palette-stone-200);
+    --color-card: var(--palette-paper-100);
+    --color-text: var(--palette-ink-900);
+    --color-text-muted: var(--palette-slate-600);
+    --color-text-soft: var(--palette-slate-700);
+    --color-accent-text: var(--palette-electric-600); /* надзаголовки, акцентні h2: 4.73:1 на Stone */
+    --color-link: var(--palette-electric-600);
+    --color-link-hover: var(--palette-ink-900);
+    --color-border: var(--palette-stone-300);
+    --color-rule: var(--palette-stone-400);           /* лінії списку новин */
+    --color-outline: var(--palette-electric-600);     /* контурні кнопки */
+    --color-focus: var(--palette-electric-600);
+
+    --color-action: var(--palette-lime-400);
+    --color-action-hover: var(--palette-lime-300);
+    --color-on-action: var(--palette-ink-900);
+    --color-highlight: var(--palette-coral-400);      /* графіка: лінія в hero, радар у кейсі */
+
+    --color-ink: var(--palette-ink-900);
+    --color-on-ink: var(--palette-paper-50);
+    --color-brand: var(--palette-electric-600);
+    --color-brand-strong: var(--palette-electric-700);
+    --color-brand-soft: var(--palette-lilac-200);
+
+    --color-tile: var(--palette-electric-600);
+    --color-tile-alt: var(--palette-electric-700);
+    --color-tag-bg: var(--palette-stone-200);
+    --color-tag-text: var(--palette-ink-900);
+    --color-danger: var(--palette-red-600);
+    --color-selection: var(--palette-lilac-200);
+
+    /* ---------- 3a. Типографіка ---------- */
+    --font-sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-bold: 600;
+
+    /* Максимум кожного кроку = розмір у макеті при 1440 px. */
+    --text-sm: 0.875rem;                                   /* 14 */
+    --text-base: 1rem;                                     /* 16 */
+    --text-md: 1.125rem;                                   /* 18 */
+    --text-lead: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);   /* 20 */
+    --text-tile: clamp(1.25rem, 1.1rem + 0.4vw, 1.375rem); /* 22 */
+    --text-tech: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);  /* 24 */
+    --text-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);  /* 26 */
+    --text-wordmark-xs: 1.375rem;                          /* 22, телефон */
+    --text-wordmark-sm: 1.75rem;                           /* 28 */
+    --text-wordmark: 1.875rem;                             /* 30 */
+    --text-h3-lg: clamp(1.5rem, 1.2rem + 1vw, 2rem);       /* 32 */
+    --text-h2-sm: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); /* 36 */
+    --text-h2: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);       /* 44 */
+    --text-h2-lg: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem); /* 52 */
+    --text-display: clamp(2.5rem, 1.4rem + 4.2vw, 4.5rem); /* 72 */
+
+    --leading-display: 1.05;
+    --leading-tight: 1.1;
+    --leading-heading: 1.15;
+    --leading-snug: 1.2;
+    --leading-card: 1.25;
+    --leading-list: 1.3;
+    --leading-normal: 1.5;
+
+    --tracking-display: -0.033em;  /* -2.4 px при 72 */
+    --tracking-h2: -0.027em;       /* -1.2 px при 44, -1.4 при 52 */
+    --tracking-h2-sm: -0.022em;    /* -0.8 px при 36 */
+    --tracking-h3: -0.017em;       /* -0.4…-0.6 px */
+    --tracking-tech: -0.021em;     /* -0.5 px при 24 */
+    --tracking-wordmark: -0.034em; /* -1 px при 30 */
+
+    /* ---------- 3b. Відступи ---------- */
+    --space-1: 0.25rem;  /* 4 */
+    --space-2: 0.5rem;   /* 8 */
+    --space-3: 0.75rem;  /* 12 */
+    --space-4: 1rem;     /* 16 */
+    --space-5: 1.25rem;  /* 20 */
+    --space-6: 1.5rem;   /* 24 */
+    --space-7: 1.75rem;  /* 28 */
+    --space-8: 2rem;     /* 32 */
+    --space-9: 2.25rem;  /* 36 */
+    --space-10: 2.5rem;  /* 40 */
+    --space-12: 3rem;    /* 48 */
+    --space-14: 3.5rem;  /* 56 */
+    --space-16: 4rem;    /* 64 */
+    --space-18: 4.5rem;  /* 72 */
+    --space-24: 6rem;    /* 96 */
+    --space-28: 7rem;    /* 112 */
+    --section-y: clamp(3.5rem, 2rem + 5vw, 6rem);         /* 96 */
+    --section-y-hero-top: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem); /* 72 */
+    --section-y-hero-bottom: clamp(3.5rem, 2rem + 5.5vw, 7rem);  /* 112 */
+    --section-y-band: clamp(3rem, 2rem + 3vw, 4rem);      /* 64 */
+    --section-y-strip: clamp(2.5rem, 2rem + 2vw, 3.5rem); /* 56 */
+    --card-pad: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);     /* 36 */
+    --feature-pad: clamp(1.5rem, 1rem + 2.5vw, 3rem);     /* 48 */
+
+    /* ---------- 3c. Форма ---------- */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 999px;
+    --border-width: 1px;
+    --border-width-strong: 1.5px;
+    --shadow-card: 0 12px 32px -20px rgb(20 18 46 / 0.45);
+
+    /* ---------- 3d. Рух ---------- */
+    --duration-fast: 150ms;
+    --duration-base: 250ms;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    /* Hero-креслення: малювання ліній → заливка вікна → заливка телефона → графік. */
+    --duration-draw: 1.6s;
+    --duration-fill: 0.6s;
+    --delay-fill: 1.3s;
+    --delay-fill-2: 1.6s;
+    --delay-chart: 1.9s;
+    --duration-pulse: 2.4s;
+
+    /* ---------- 3e. Макет ---------- */
+    --container: 80rem;      /* 1280 */
+    --gutter: 1.5rem;        /* 24 */
+    --measure-lead: 35rem;   /* 560 */
+    --measure-heading: 56.25rem; /* 900 */
+    --feature-min-h: 26.25rem;   /* 420 */
+    --tile-min-h: 9.375rem;      /* 150 */
+    --tap-min: 2.75rem;          /* 44 px */
+    --z-header: 10;
+  }
+
+  /* Темна секція (шапка, hero, «Що ми робимо», картка-кейс). */
+  .theme-dark {
+    --color-bg: var(--palette-ink-900);
+    --color-text: var(--palette-paper-50);
+    --color-text-muted: var(--palette-lilac-200);
+    --color-text-soft: var(--palette-lilac-200);
+    --color-accent-text: var(--palette-lilac-200);
+    --color-link: var(--palette-lilac-200);
+    --color-link-hover: var(--palette-paper-50);
+    --color-border: var(--palette-ink-700);
+    --color-outline: var(--palette-lilac-200);
+    --color-focus: var(--palette-coral-400);
+    --color-tag-bg: var(--palette-ink-700);
+    --color-tag-text: var(--palette-lilac-200);
+    --color-danger: var(--palette-red-300);
+    color-scheme: dark;
+  }
+
+  /* Найтемніша: верхня смуга й підвал. */
+  .theme-deep {
+    --color-bg: var(--palette-ink-950);
+    --color-text: var(--palette-paper-50);
+    --color-text-muted: var(--palette-lilac-200);
+    --color-link: var(--palette-lilac-200);
+    --color-link-hover: var(--palette-paper-50);
+    --color-border: var(--palette-ink-700);
+    --color-focus: var(--palette-coral-400);
+    color-scheme: dark;
+  }
+
+  /* Синій бенд (пошук). Лише білий текст: бузковий тут не проходить контраст. */
+  .theme-brand {
+    --color-bg: var(--palette-electric-600);
+    --color-text: var(--palette-paper-50);
+    --color-text-muted: var(--palette-paper-50);
+    --color-accent-text: var(--palette-paper-50);
+    --color-link: var(--palette-paper-50);
+    --color-outline: var(--palette-paper-50);
+    --color-focus: var(--palette-lime-400);
+    color-scheme: dark;
+  }
+
+  /* Глибокий синій (контакти) з хвилею кольору бренду. */
+  .theme-indigo {
+    --color-bg: var(--palette-electric-700);
+    --color-text: var(--palette-paper-50);
+    --color-text-muted: var(--palette-paper-50);
+    --color-accent-text: var(--palette-paper-50);
+    --color-link: var(--palette-paper-50);
+    --color-outline: var(--palette-paper-50);
+    --color-focus: var(--palette-lime-400);
+    color-scheme: dark;
+  }
+}

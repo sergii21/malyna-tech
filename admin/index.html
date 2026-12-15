@@ -4,19 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Malyna Tech — кабінет власника</title>
-  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <title>Tiama Works — кабінет власника</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body class="admin">
-  <header class="top">
+  <header class="top theme-dark">
     <div class="wrap top__in">
       <a class="brand" href="../">
-        <img src="../assets/logo.svg" alt="" width="34" height="34">
-        <span>Malyna<b>Tech</b></span>
+        <svg class="brand__mark" viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-width="4.5" aria-hidden="true">
+          <path class="mark__a" d="M8 14h22"/><path class="mark__b" d="M16 5v20a8 8 0 0 0 8 8h7"/>
+        </svg>
+        <span class="brand__name">tiama<span class="brand__dot">.</span>works</span>
       </a>
       <div class="who" id="who" hidden>
         <span id="who-name"></span>
@@ -25,7 +28,7 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap admin-main">
     <!-- Firebase ще не підключено -->
     <section class="panel panel--center" id="view-setup" hidden>
       <h1>Базу ще не підключено</h1>
@@ -36,7 +39,7 @@
         <li>У <b>Authentication → Settings → Authorized domains</b> додайте <code>sergii21.github.io</code>.</li>
         <li>Вставте конфіг у <code>assets/firebase-config.js</code> і запуште.</li>
       </ol>
-      <p style="margin-top:16px">Покрокова інструкція — у README репозиторію.</p>
+      <p>Покрокова інструкція — у README репозиторію.</p>
     </section>
 
     <!-- Вхід -->
@@ -44,7 +47,7 @@
       <h1>Кабінет власника</h1>
       <p>Документація та керування проєктами. Доступ лише для власника компанії.</p>
       <button class="btn btn--primary" id="signin" type="button">Увійти через Google</button>
-      <p class="status is-err" id="login-err" style="margin-top:16px"></p>
+      <p class="status is-err" id="login-err"></p>
     </section>
 
     <!-- Увійшов, але це не власник -->
@@ -65,7 +68,7 @@
       <div class="split" id="tab-docs">
         <aside class="panel list">
           <button class="btn btn--primary btn--sm" id="doc-new" type="button">+ Новий документ</button>
-          <div id="doc-list" class="list" style="padding:0"></div>
+          <div id="doc-list" class="list list--flush"></div>
         </aside>
         <div class="panel editor">
           <label>Назва<input id="doc-title" maxlength="200" placeholder="Напр.: Доступи до серверів"></label>
@@ -87,10 +90,10 @@
         <aside class="panel list">
           <button class="btn btn--primary btn--sm" id="pr-new" type="button">+ Новий проєкт</button>
           <button class="btn btn--sm" id="pr-import" type="button" hidden>Імпортувати стартовий список</button>
-          <div id="pr-list" class="list" style="padding:0"></div>
+          <div id="pr-list" class="list list--flush"></div>
         </aside>
         <form class="panel editor" id="pr-form">
-          <p class="muted" style="font-size:.9rem">Ці записи бачать усі відвідувачі сайту в розділі «Проєкти».</p>
+          <p class="muted">Ці записи бачать усі відвідувачі сайту в розділі «Проєкти».</p>
           <div class="row--2">
             <label>Назва<input name="title" required maxlength="120"></label>
             <label>Назва англійською (необов'язково)<input name="title_en" maxlength="120"></label>

@@ -1,104 +1,260 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Malyna Tech — розробка веб, мобільних і фінтех-продуктів</title>
-  <meta name="description" content="Malyna Tech — IT-компанія з України. Вебзастосунки, мобільні продукти, фінтех-інтеграції та дашборди.">
-  <meta property="og:title" content="Malyna Tech">
-  <meta property="og:description" content="Робимо софт, який дозріває вчасно: веб, мобільні продукти, фінтех.">
+  <title>Tiama Works — software that moves your business forward</title>
+  <meta name="description" content="Tiama Works is a Ukrainian engineering studio: web platforms, mobile products and fintech integrations, from the first prototype to production.">
+  <meta property="og:title" content="Tiama Works">
+  <meta property="og:description" content="Software that moves your business forward.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#14122e">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/theme.css">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <header class="top">
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  </svg>
+
+  <!-- Верхня смуга -->
+  <div class="util theme-deep">
+    <div class="wrap util__in">
+      <button class="util__lang" id="lang" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="util.locale">Ukraine · English</span>
+      </button>
+      <span class="util__links">
+        <a href="./#contact" data-i18n="util.careers">Careers</a>
+        <a href="admin/" data-i18n="util.signin">Sign in</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="top theme-dark">
     <div class="wrap top__in">
-      <a class="brand" href="#" aria-label="Malyna Tech">
-        <img src="assets/logo.svg" alt="" width="34" height="34">
-        <span>Malyna<b>Tech</b></span>
-      </a>
+      <a class="brand" href="./" aria-label="Tiama Works home">
+        <svg class="brand__mark" viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-width="4.5" aria-hidden="true">
+          <path class="mark__a" d="M8 14h22"/><path class="mark__b" d="M16 5v20a8 8 0 0 0 8 8h7"/>
+        </svg><span class="brand__name">tiama<span class="brand__dot">.</span>works</span></a>
       <nav class="nav" aria-label="Main">
-        <a href="#services" data-i18n="nav.services">Послуги</a>
-        <a href="#projects" data-i18n="nav.projects">Проєкти</a>
-        <a href="#stack" data-i18n="nav.stack">Стек</a>
-        <a href="#contact" data-i18n="nav.contact">Контакти</a>
+        <a href="./#services" data-i18n="nav.services">Services</a>
+        <a href="./#cases" data-i18n="nav.cases">Case stories</a>
+        <a href="./#stack" data-i18n="nav.expertise">Expertise</a>
+        <a href="./#news" data-i18n="nav.company">Company</a>
       </nav>
-      <button id="lang" class="lang" type="button" aria-label="Switch language">EN</button>
+      <a class="top__search" href="./#ask"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span data-i18n="nav.search">Search</span></a>
+      <a class="btn btn--primary top__cta" href="./#contact" data-i18n="top.cta">Start a project</a>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+    <!-- Hero -->
+    <section class="hero theme-dark">
       <div class="wrap hero__in">
-        <div>
-          <p class="kicker" data-i18n="hero.kicker">IT-компанія з України</p>
-          <h1 data-i18n-html="hero.title">Робимо софт, який <em>дозріває</em> вчасно</h1>
+        <div class="hero__text">
+          <p class="eyebrow" data-i18n="hero.kicker">We are Tiama Works</p>
+          <h1 class="hero__title" data-i18n="hero.title">Software that moves your business forward</h1>
           <p class="lead" data-i18n="hero.lead"></p>
           <div class="actions">
-            <a class="btn btn--primary" href="#projects" data-i18n="hero.cta">Переглянути проєкти</a>
-            <a class="btn" href="#contact" data-i18n="hero.cta2">Написати нам</a>
+            <a class="btn btn--primary" href="#cases" data-i18n="hero.cta">Explore our work</a>
+            <a class="btn btn--outline-accent" href="#services" data-i18n="hero.cta2">How we work</a>
           </div>
         </div>
-        <div class="hero__art" aria-hidden="true">
-          <img src="assets/logo.svg" alt="" width="280" height="280">
+        <!-- Креслення, що стає продуктом: лінії малюються, потім заповнюються кольором. -->
+        <svg class="hero__art blueprint" viewBox="0 0 480 420" aria-hidden="true">
+          <g class="bp__guides">
+            <path d="M40 24v376M380 24v120M20 60h440M20 300h20M440 170v230"/>
+            <path class="bp__dim" d="M40 40h340M40 34v12M380 34v12M456 170v230M450 170h12M450 400h12"/>
+          </g>
+          <g class="bp__lines">
+            <rect pathLength="1" x="40" y="60" width="340" height="240" rx="12"/>
+            <path pathLength="1" d="M40 100h340"/>
+            <rect pathLength="1" x="296" y="70" width="68" height="20" rx="10"/>
+            <path pathLength="1" d="M64 128h110M64 150h170"/>
+            <rect pathLength="1" x="64" y="168" width="220" height="108" rx="6"/>
+            <rect pathLength="1" x="300" y="170" width="140" height="230" rx="20"/>
+            <rect pathLength="1" x="314" y="196" width="112" height="110" rx="8"/>
+            <path pathLength="1" d="M316 326h80M316 346h56"/>
+            <rect pathLength="1" x="316" y="364" width="64" height="20" rx="10"/>
+          </g>
+          <g class="bp__fill bp__fill--1">
+            <rect class="bp__win" x="40" y="60" width="340" height="240" rx="12"/>
+            <path class="bp__bar" d="M40 72a12 12 0 0 1 12-12h316a12 12 0 0 1 12 12v28H40z"/>
+            <circle class="bp__sub" cx="60" cy="80" r="4"/><circle class="bp__sub" cx="74" cy="80" r="4"/><circle class="bp__sub" cx="88" cy="80" r="4"/>
+            <rect class="bp__btn" x="296" y="70" width="68" height="20" rx="10"/>
+            <rect class="bp__txt" x="64" y="124" width="110" height="9" rx="4.5"/>
+            <rect class="bp__sub" x="64" y="146" width="170" height="7" rx="3.5"/>
+            <rect class="bp__bar" x="64" y="168" width="220" height="108" rx="6"/>
+            <path class="bp__chart" pathLength="1" d="M78 252l36-22 32 12 40-30 34 14 46-28"/>
+          </g>
+          <g class="bp__fill bp__fill--2">
+            <rect class="bp__phone" x="300" y="170" width="140" height="230" rx="20"/>
+            <rect class="bp__map" x="314" y="196" width="112" height="110" rx="8"/>
+            <path class="bp__road" d="M314 284c22-10 40 4 62-10s30-14 50-8"/>
+            <circle class="bp__ring bp__ring--outer" cx="372" cy="244" r="28"/>
+            <circle class="bp__ring bp__ring--mid" cx="372" cy="244" r="14"/>
+            <circle class="bp__ring bp__pulse" cx="372" cy="244" r="5"/>
+            <rect class="bp__ink" x="316" y="322" width="80" height="8" rx="4"/>
+            <rect class="bp__muted" x="316" y="342" width="56" height="7" rx="3.5"/>
+            <rect class="bp__btn" x="316" y="364" width="64" height="20" rx="10"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Пошук -->
+    <section class="section section--band theme-brand" id="ask" aria-labelledby="ask-title">
+      <div class="wrap">
+        <p data-i18n="ask.kicker">Find projects, services and answers in one search</p>
+        <h2 class="ask__title" id="ask-title" data-i18n="ask.title">Have you built a fintech app with bank APIs?</h2>
+        <form class="ask__form" action="projects.html" method="get" role="search">
+          <label class="visually-hidden" for="ask-input" data-i18n="ask.label">Search our projects</label>
+          <input class="ask__input" id="ask-input" name="q" type="search" autocomplete="off" data-i18n-placeholder="ask.placeholder" placeholder="Ask about our work…">
+          <button class="ask__btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="ask.btn">Ask</span></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Стек -->
+    <section class="section section--strip section--stone" id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <p class="tech__title" id="stack-title" data-i18n="tech.title">The stack behind our products</p>
+        <ul class="tech">
+          <li>Angular</li><li>React</li><li>React Native</li><li>Vue</li><li>Node.js</li><li>Firebase</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Кейси -->
+    <section class="section section--white" id="cases" aria-labelledby="cases-title">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="cases.kicker">Case stories</p>
+        <h2 class="h2 h2--accent cases__title" id="cases-title" data-i18n="cases.title"></h2>
+
+        <article class="feature theme-dark">
+          <div class="feature__art">
+            <span class="feature__tag" data-i18n="case1.tag">Mobile · 2026</span>
+            <svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path class="radar__road" d="M0 300c90-40 150 10 240-40s160-110 280-80"/>
+              <path class="radar__grid" d="M60 0v420M200 0v420M340 0v420M0 120h520M0 240h520"/>
+              <circle class="radar__ring radar__ring--outer" cx="300" cy="190" r="90"/>
+              <circle class="radar__ring radar__ring--mid" cx="300" cy="190" r="46"/>
+              <circle class="radar__ring" cx="300" cy="190" r="14"/>
+            </svg>
+          </div>
+          <div class="feature__body">
+            <h3 class="feature__title" data-i18n="case1.title"></h3>
+            <p class="feature__text" data-i18n="case1.text"></p>
+            <a class="btn btn--primary" href="https://github.com/sergii21/life_saver_air_alert_nearby" target="_blank" rel="noopener" data-i18n="case1.cta">Read the case</a>
+          </div>
+        </article>
+
+        <div class="cards">
+          <article class="case">
+            <span class="case__tag" data-i18n="case2.tag">Fintech · 2026</span>
+            <h3 class="case__title" data-i18n="case2.title"></h3>
+            <p class="case__text" data-i18n="case2.text"></p>
+            <a class="more" href="https://github.com/sergii21/open-banking" target="_blank" rel="noopener" data-i18n="more">Read more ›</a>
+          </article>
+          <article class="case">
+            <span class="case__tag" data-i18n="case3.tag">Web platform · 2025</span>
+            <h3 class="case__title" data-i18n="case3.title"></h3>
+            <p class="case__text" data-i18n="case3.text"></p>
+            <a class="more" href="projects.html#platform-workspace" data-i18n="more">Read more ›</a>
+          </article>
+        </div>
+        <a class="btn cases__all" href="projects.html" id="all-projects">All projects</a>
+      </div>
+    </section>
+
+    <!-- Що ми робимо -->
+    <section class="section theme-dark" id="services" aria-labelledby="services-title">
+      <div class="wrap duo">
+        <div class="tiles">
+          <div class="tile"><span class="tile__label" data-i18n="svc.web">Web</span><span class="tile__value">Angular, React, Vue</span></div>
+          <div class="tile"><span class="tile__label" data-i18n="svc.mobile">Mobile</span><span class="tile__value">React Native, Expo</span></div>
+          <div class="tile"><span class="tile__label" data-i18n="svc.fintech">Fintech</span><span class="tile__value" data-i18n="svc.fintech.v">Open Banking APIs</span></div>
+          <div class="tile tile--accent"><span class="tile__label" data-i18n="svc.data">Data</span><span class="tile__value" data-i18n="svc.data.v">Dashboards, grids</span></div>
+        </div>
+        <div class="what">
+          <p class="eyebrow" data-i18n="svc.kicker">What we do</p>
+          <h2 class="h2" id="services-title" data-i18n="svc.title"></h2>
+          <p class="lead" data-i18n="svc.text"></p>
+          <a class="btn btn--primary" href="#contact" data-i18n="svc.cta">Our services</a>
         </div>
       </div>
-      <div class="wrap">
-        <dl class="stats">
-          <div><dt id="stat-projects">–</dt><dd data-i18n="stat.projects">проєктів</dd></div>
-          <div><dt id="stat-years">–</dt><dd data-i18n="stat.years">рік першого проєкту</dd></div>
-          <div><dt id="stat-tech">–</dt><dd data-i18n="stat.tech">технологій у роботі</dd></div>
-        </dl>
-      </div>
     </section>
 
-    <section id="services" class="section">
+    <!-- Новини -->
+    <section class="section section--stone" id="news" aria-labelledby="news-title">
       <div class="wrap">
-        <h2 data-i18n="services.title">Що ми робимо</h2>
-        <div class="services">
-          <article><span class="num">01</span><h3 data-i18n="s1.t"></h3><p data-i18n="s1.d"></p></article>
-          <article><span class="num">02</span><h3 data-i18n="s2.t"></h3><p data-i18n="s2.d"></p></article>
-          <article><span class="num">03</span><h3 data-i18n="s3.t"></h3><p data-i18n="s3.d"></p></article>
-          <article><span class="num">04</span><h3 data-i18n="s4.t"></h3><p data-i18n="s4.d"></p></article>
+        <h2 class="h2 news__title" id="news-title" data-i18n="news.title">Updates from the studio</h2>
+        <div class="news">
+          <a class="news__row" href="https://github.com/sergii21/life_saver_air_alert_nearby" target="_blank" rel="noopener">
+            <div class="news__body"><span class="news__meta" data-i18n="n1.meta"></span><h3 class="news__head" data-i18n="n1.title"></h3></div>
+            <span class="news__more" data-i18n="more">Read more ›</span>
+          </a>
+          <a class="news__row" href="https://github.com/sergii21/open-banking" target="_blank" rel="noopener">
+            <div class="news__body"><span class="news__meta" data-i18n="n2.meta"></span><h3 class="news__head" data-i18n="n2.title"></h3></div>
+            <span class="news__more" data-i18n="more">Read more ›</span>
+          </a>
+          <a class="news__row" href="https://github.com/sergii21/fresh-react-next" target="_blank" rel="noopener">
+            <div class="news__body"><span class="news__meta" data-i18n="n3.meta"></span><h3 class="news__head" data-i18n="n3.title"></h3></div>
+            <span class="news__more" data-i18n="more">Read more ›</span>
+          </a>
         </div>
+        <a class="btn news__all" href="https://github.com/sergii21?tab=repositories" target="_blank" rel="noopener" data-i18n="news.all">All updates</a>
       </div>
     </section>
 
-    <section id="projects" class="section section--alt">
-      <div class="wrap">
-        <h2 data-i18n="projects.title">Проєкти</h2>
-        <p class="muted section__lead" data-i18n="projects.lead"></p>
-        <div id="filters" class="filters" role="group" aria-label="Filter"></div>
-        <div id="grid" class="grid"></div>
-      </div>
-    </section>
-
-    <section id="stack" class="section">
-      <div class="wrap">
-        <h2 data-i18n="stack.title">Технології</h2>
-        <ul id="stack-list" class="tags tags--big"></ul>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="wrap">
-        <div class="cta">
-          <h2 data-i18n="contact.title">Маєте ідею? Обговорімо</h2>
-          <p data-i18n="contact.lead"></p>
-          <a class="btn btn--light" href="https://github.com/sergii21" target="_blank" rel="noopener" data-i18n="contact.cta">Написати на GitHub</a>
+    <!-- Контакти -->
+    <section class="section theme-indigo contact" id="contact" aria-labelledby="contact-title">
+      <svg class="contact__wave" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 330c300-20 500-200 800-180s420 150 640 110"/></svg>
+      <div class="wrap contact__in">
+        <div class="contact__text">
+          <p class="eyebrow" data-i18n="contact.kicker">Contact us</p>
+          <h2 class="contact__title" id="contact-title" data-i18n="contact.title"></h2>
         </div>
+        <a class="btn btn--primary btn--lg" href="https://github.com/sergii21" target="_blank" rel="noopener" data-i18n="contact.cta">Send a message</a>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap foot__in">
-      <span>© <span id="year"></span> Malyna Tech</span>
-      <a href="admin/" data-i18n="footer.admin">Вхід для власника</a>
+  <!-- Підвал -->
+  <footer class="foot theme-deep">
+    <div class="wrap foot__grid">
+      <div>
+        <div class="foot__brand">tiama<span class="brand__dot">.</span>works</div>
+        <p class="foot__tagline" data-i18n="footer.tagline">Software studio · Ukraine</p>
+      </div>
+      <nav class="foot__col" aria-labelledby="f-services">
+        <strong id="f-services" data-i18n="nav.services">Services</strong>
+        <a href="./#services" data-i18n="footer.web">Web platforms</a>
+        <a href="./#services" data-i18n="footer.mobile">Mobile apps</a>
+        <a href="./#services" data-i18n="footer.fintech">Fintech</a>
+      </nav>
+      <nav class="foot__col" aria-labelledby="f-company">
+        <strong id="f-company" data-i18n="nav.company">Company</strong>
+        <a href="./#services" data-i18n="footer.about">About</a>
+        <a href="./#contact" data-i18n="util.careers">Careers</a>
+        <a href="./#contact" data-i18n="footer.contact">Contact</a>
+      </nav>
+      <nav class="foot__col" aria-labelledby="f-follow">
+        <strong id="f-follow" data-i18n="footer.follow">Follow</strong>
+        <a href="https://github.com/sergii21" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="wrap foot__base">
+      <span>© <span id="year"></span> Tiama Works</span>
+      <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
     </div>
   </footer>
 

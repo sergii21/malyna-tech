@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — Tiama Works</title>
+  <meta name="description" content="How the Tiama Works site handles your data.">
+  <meta property="og:title" content="Tiama Works">
+  <meta property="og:description" content="Software that moves your business forward.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#14122e">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  </svg>
+
+  <!-- Верхня смуга -->
+  <div class="util theme-deep">
+    <div class="wrap util__in">
+      <button class="util__lang" id="lang" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="util.locale">Ukraine · English</span>
+      </button>
+      <span class="util__links">
+        <a href="./#contact" data-i18n="util.careers">Careers</a>
+        <a href="admin/" data-i18n="util.signin">Sign in</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="top theme-dark">
+    <div class="wrap top__in">
+      <a class="brand" href="./" aria-label="Tiama Works home">
+        <svg class="brand__mark" viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-width="4.5" aria-hidden="true">
+          <path class="mark__a" d="M8 14h22"/><path class="mark__b" d="M16 5v20a8 8 0 0 0 8 8h7"/>
+        </svg><span class="brand__name">tiama<span class="brand__dot">.</span>works</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="./#services" data-i18n="nav.services">Services</a>
+        <a href="./#cases" data-i18n="nav.cases">Case stories</a>
+        <a href="./#stack" data-i18n="nav.expertise">Expertise</a>
+        <a href="./#news" data-i18n="nav.company">Company</a>
+      </nav>
+      <a class="top__search" href="./#ask"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span data-i18n="nav.search">Search</span></a>
+      <a class="btn btn--primary top__cta" href="./#contact" data-i18n="top.cta">Start a project</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section--white">
+      <div class="wrap doc">
+        <h1 data-i18n="pv.title">Privacy</h1>
+        <p data-i18n="pv.p1"></p>
+        <p data-i18n="pv.p2"></p>
+        <p data-i18n="pv.p3"></p>
+        <p data-i18n="pv.p4"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Підвал -->
+  <footer class="foot theme-deep">
+    <div class="wrap foot__grid">
+      <div>
+        <div class="foot__brand">tiama<span class="brand__dot">.</span>works</div>
+        <p class="foot__tagline" data-i18n="footer.tagline">Software studio · Ukraine</p>
+      </div>
+      <nav class="foot__col" aria-labelledby="f-services">
+        <strong id="f-services" data-i18n="nav.services">Services</strong>
+        <a href="./#services" data-i18n="footer.web">Web platforms</a>
+        <a href="./#services" data-i18n="footer.mobile">Mobile apps</a>
+        <a href="./#services" data-i18n="footer.fintech">Fintech</a>
+      </nav>
+      <nav class="foot__col" aria-labelledby="f-company">
+        <strong id="f-company" data-i18n="nav.company">Company</strong>
+        <a href="./#services" data-i18n="footer.about">About</a>
+        <a href="./#contact" data-i18n="util.careers">Careers</a>
+        <a href="./#contact" data-i18n="footer.contact">Contact</a>
+      </nav>
+      <nav class="foot__col" aria-labelledby="f-follow">
+        <strong id="f-follow" data-i18n="footer.follow">Follow</strong>
+        <a href="https://github.com/sergii21" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="wrap foot__base">
+      <span>© <span id="year"></span> Tiama Works</span>
+      <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/privacy.js"></script>
+</body>
+</html>
